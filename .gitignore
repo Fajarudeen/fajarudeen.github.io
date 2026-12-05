@@ -1,0 +1,6 @@
+# OS
+.DS_Store
+
+# Personal documents — never publish with the site
+Fajarudeen-PAN.pdf
+*PAN*.pdf
