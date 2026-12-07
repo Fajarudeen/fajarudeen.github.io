@@ -2,25 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Muhammad Fajarudeen — Backend & MERN Stack Developer</title>
-  <meta name="description" content="Muhammad Fajarudeen — Node.js & MERN stack developer with 3+ years building production APIs, admin dashboards and payment flows. Open to remote and hybrid roles." />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fajarudeen — Backend / MERN Developer</title>
+  <meta name="description" content="Muhammad Fajarudeen — backend-focused MERN developer. 3+ years building production REST APIs, admin dashboards and payment flows with Node.js, TypeScript, Adonis.js, MongoDB and MySQL." />
   <meta name="author" content="Muhammad Fajarudeen" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Muhammad Fajarudeen — Backend & MERN Stack Developer" />
-  <meta property="og:description" content="I engineer the backends behind fast products. Node.js · TypeScript · Adonis.js · MongoDB · MySQL · React · Next.js" />
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Muhammad Fajarudeen — Backend / MERN Developer" />
+  <meta property="og:description" content="Node.js · TypeScript · Adonis.js · MongoDB · MySQL. 3+ years in production." />
   <meta property="og:image" content="assets/img/portrait.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff4d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='42' fill='%230b0d04'%3Ef%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%23fbfbfa'%3Ef_%3C/text%3E%3C/svg%3E" />
+
+  <!-- set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 
   <script type="application/ld+json">
   {
@@ -29,543 +36,394 @@
     "name": "Muhammad Fajarudeen",
     "jobTitle": "Node.js / MERN Stack Developer",
     "address": { "@type": "PostalAddress", "addressLocality": "Kannur", "addressRegion": "Kerala", "addressCountry": "IN" },
-    "sameAs": ["https://linkedin.com/in/muhammad-fajarudeen-kp", "https://github.com/Fajarudeen"],
-    "knowsAbout": ["Node.js", "TypeScript", "Adonis.js", "Express", "MongoDB", "MySQL", "React", "Next.js", "REST APIs"]
+    "sameAs": ["https://linkedin.com/in/muhammad-fajarudeen-kp", "https://github.com/Fajarudeen"]
   }
   </script>
 </head>
 <body>
-  <!-- ambient -->
-  <div class="grain" aria-hidden="true"></div>
-  <div class="spotlight" aria-hidden="true"></div>
 
-  <!-- loader -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <div class="loader-name"><span>Fajarudeen<span class="serif">.</span></span><span class="loader-count" id="loader-count">000</span></div>
-      <div class="loader-bar"><i id="loader-bar"></i></div>
-      <div class="loader-meta"><span>Booting portfolio</span><span>v2026</span></div>
-    </div>
-  </div>
-
-  <!-- nav -->
-  <header class="nav" id="nav">
-    <a href="#top" class="brand" aria-label="Home">
-      <span class="brand-mark">f</span>
-      <span>Fajarudeen <small>/dev</small></span>
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle file tree" aria-expanded="false">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 3.75A.75.75 0 0 1 1.75 3h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 3.75Zm0 4.25a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 8Zm.75 3.5h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg>
+    </button>
+    <a class="repo" href="#readme">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+      <span class="owner">fajarudeen</span><span class="owner slash">/</span><span class="name">portfolio</span>
     </a>
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#system">Approach</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#stack">Stack</a></li>
-      </ul>
-    </nav>
-    <div class="nav-actions">
-      <button class="kbd-btn" data-cmdk-open aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>
-      <a href="#contact" class="btn btn-primary btn-sm magnetic">Hire me</a>
-      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <span class="tag">v3.0</span>
+    <div class="topbar-right">
+      <button class="search-btn" id="open-palette" aria-label="Search (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 1 1-1.06 1.06ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+        <span>Jump to…</span><kbd id="kbd-hint">⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme (t)">
+        <svg class="theme-icon-light" viewBox="0 0 16 16" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/Fajarudeen" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+      </a>
     </div>
-    <div class="nav-progress"><i id="nav-progress"></i></div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#work">Work <small>01</small></a>
-    <a href="#system">Approach <small>02</small></a>
-    <a href="#about">About <small>03</small></a>
-    <a href="#experience">Experience <small>04</small></a>
-    <a href="#contact">Contact <small>05</small></a>
-    <div class="mobile-menu-foot">
-      <span>muhammadfajarudeen66@gmail.com</span>
-      <span>Kannur, India · IST</span>
+  <div class="layout">
+    <!-- ============ SIDEBAR / FILE TREE ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Contents">
+      <div class="tree-label">Explorer</div>
+      <nav class="tree">
+        <div class="dir"><span class="ic">▾</span>portfolio/</div>
+        <a href="#readme"><span class="ic">#</span>README.md</a>
+        <a href="#impact"><span class="ic">#</span>BENCHMARKS.md</a>
+        <div class="dir"><span class="ic">▾</span>projects/</div>
+        <div class="nested">
+          <a href="#approach"><span class="ic">#</span>approach.md</a>
+          <a href="#emc"><span class="ic">#</span>emc.md</a>
+          <a href="#ikounselor"><span class="ic">#</span>ikounselor.md</a>
+        </div>
+        <a href="#experience"><span class="ic">$</span>experience.log</a>
+        <a href="#architecture"><span class="ic">#</span>ARCHITECTURE.md</a>
+        <a href="#api"><span class="ic">{}</span>api.http</a>
+        <a href="#stack"><span class="ic">≡</span>stack.yml</a>
+        <a href="#education"><span class="ic">#</span>education.md</a>
+        <a href="#contact"><span class="ic">@</span>CONTACT.md</a>
+      </nav>
+      <div class="sidebar-meta">
+        <div><span class="dot"></span>open to work</div>
+        <div id="clock">Kannur, IN · --:-- IST</div>
+        <div>remote · hybrid</div>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <div class="content">
+
+        <!-- README -->
+        <section class="doc" id="readme">
+          <div class="path">portfolio/README.md</div>
+          <div class="profile">
+            <img class="avatar" src="assets/img/portrait.jpg" alt="Muhammad Fajarudeen" width="92" height="92" />
+            <div>
+              <h1 class="h1">Muhammad Fajarudeen</h1>
+              <div class="role">Backend / MERN developer · Node.js · TypeScript</div>
+            </div>
+          </div>
+
+          <div class="badges" aria-label="Status">
+            <span class="badge ok"><span>status</span><span>open to work</span></span>
+            <span class="badge"><span>experience</span><span>3+ yrs</span></span>
+            <span class="badge"><span>location</span><span>Kerala, IN</span></span>
+            <span class="badge"><span>tz</span><span>UTC+05:30</span></span>
+            <span class="badge"><span>mode</span><span>remote | hybrid</span></span>
+          </div>
+
+          <div class="prose">
+            <p>I'm a backend-focused MERN developer. For the past three years I've been building the server side of real products: REST APIs, admin dashboards, and payment and notification flows. Most of it is in <strong>Node.js and TypeScript</strong>.</p>
+            <p>I currently work remotely as a Node.js Developer for <a href="https://emstell.com/" target="_blank" rel="noopener">Emstell Technology Consulting</a> (Kuwait). Before that I spent almost two years as a backend developer at <a href="https://www.urbanhubinnovations.com/" target="_blank" rel="noopener">Urbanhub Innovations</a>.</p>
+          </div>
+
+          <div class="tldr">
+            <b>// tl;dr</b>
+            <ul>
+              <li>Node.js, TypeScript, Adonis.js and Express in production since 2023</li>
+              <li>MongoDB and MySQL — schema design and query tuning</li>
+              <li>Cut API response times by 40% at Urbanhub</li>
+              <li>Looking for backend or full-stack roles, remote or hybrid</li>
+            </ul>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="mailto:muhammadfajarudeen66@gmail.com">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></svg>
+              Email me
+            </a>
+            <button class="btn" data-copy="muhammadfajarudeen66@gmail.com">Copy email</button>
+            <a class="btn" href="https://linkedin.com/in/muhammad-fajarudeen-kp" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/Fajarudeen" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </section>
+
+        <!-- BENCHMARKS -->
+        <section class="doc" id="impact">
+          <div class="path">portfolio/BENCHMARKS.md</div>
+          <h2 class="h2"><a class="anchor" href="#impact">#</a>Measured impact</h2>
+          <p class="lead">Results from production systems I worked on.</p>
+          <div class="table" role="table">
+            <div class="row head" role="row"><div>metric</div><div>change</div><div>where / how</div></div>
+            <div class="row" role="row"><div>API response time</div><div class="delta">−40%</div><div class="ctx">Urbanhub — backend optimization, TypeScript refactor, query tuning</div></div>
+            <div class="row" role="row"><div>Feature development time</div><div class="delta">−30%</div><div class="ctx">Urbanhub — unified Next.js / Node / MongoDB stack</div></div>
+            <div class="row" role="row"><div>Data retrieval speed</div><div class="delta">+30%</div><div class="ctx">Emstell — MySQL schema and query optimization</div></div>
+            <div class="row" role="row"><div>Page load time</div><div class="delta">−25%</div><div class="ctx">Emstell — rebuilt React interfaces</div></div>
+            <div class="row" role="row"><div>Deployment time</div><div class="delta">−20%</div><div class="ctx">Emstell — streamlined CI/CD pipeline</div></div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="doc" id="projects">
+          <div class="path">portfolio/projects/</div>
+          <h2 class="h2"><a class="anchor" href="#projects">#</a>Projects</h2>
+          <p class="lead">Three platforms in production. All three are live and you can open them.</p>
+
+          <article class="repo-card" id="approach">
+            <div class="repo-head">
+              <h3><a href="https://tryapproach.net/" target="_blank" rel="noopener">approach</a></h3>
+              <span class="pill">marketplace</span>
+              <span class="status">live</span>
+            </div>
+            <div class="repo-body">
+              <div>
+                <p class="repo-desc">Mobile and web platform that connects users with voice artists and news agencies for bookings, appointments and promotions.</p>
+                <ul class="repo-list">
+                  <li>REST API in Adonis.js + TypeScript on MySQL</li>
+                  <li>Booking, appointment and promotion flows</li>
+                  <li>Real-time admin dashboard for tracking requests</li>
+                </ul>
+                <div class="topics"><span class="topic">adonisjs</span><span class="topic">typescript</span><span class="topic">mysql</span><span class="topic">react</span><span class="topic">rest-api</span></div>
+              </div>
+              <a class="shot" href="https://tryapproach.net/" target="_blank" rel="noopener" aria-label="Open tryapproach.net"><img src="assets/work/approach.jpg" alt="Approach home screen" loading="lazy" width="1440" height="900" /></a>
+            </div>
+            <div class="repo-foot"><a href="https://tryapproach.net/" target="_blank" rel="noopener">↗ tryapproach.net</a><span>backend: Adonis.js · MySQL</span></div>
+          </article>
+
+          <article class="repo-card" id="emc">
+            <div class="repo-head">
+              <h3><a href="https://www.emergingmarketsconference.org/" target="_blank" rel="noopener">emerging-markets-conference</a></h3>
+              <span class="pill">platform</span>
+              <span class="status">live</span>
+            </div>
+            <div class="repo-body">
+              <div>
+                <p class="repo-desc">Platform for a global academic conference: paper submissions, panel discussions and networking for researchers and policymakers.</p>
+                <ul class="repo-list">
+                  <li>Paper submission workflows on Node.js + Express</li>
+                  <li>Inventory analysis and sales forecasting for vendors</li>
+                  <li>Real-time stock notifications backed by MongoDB</li>
+                </ul>
+                <div class="topics"><span class="topic">nodejs</span><span class="topic">express</span><span class="topic">mongodb</span><span class="topic">nextjs</span><span class="topic">typescript</span></div>
+              </div>
+              <a class="shot" href="https://www.emergingmarketsconference.org/" target="_blank" rel="noopener" aria-label="Open emergingmarketsconference.org"><img src="assets/work/emc.jpg" alt="Emerging Markets Conference website" loading="lazy" width="1440" height="900" /></a>
+            </div>
+            <div class="repo-foot"><a href="https://www.emergingmarketsconference.org/" target="_blank" rel="noopener">↗ emergingmarketsconference.org</a><span>backend: Express · MongoDB</span></div>
+          </article>
+
+          <article class="repo-card" id="ikounselor">
+            <div class="repo-head">
+              <h3><a href="https://www.ikounselor.com/" target="_blank" rel="noopener">ikounselor</a></h3>
+              <span class="pill">edtech</span>
+              <span class="status">live</span>
+            </div>
+            <div class="repo-body">
+              <div>
+                <p class="repo-desc">Backend for an overseas-education consultancy, managing universities, courses, fees and scholarships across countries.</p>
+                <ul class="repo-list">
+                  <li>Data model for universities, courses, fees and scholarships</li>
+                  <li>Next.js admin dashboard with real-time content management</li>
+                  <li>Secure REST APIs that keep the public site in sync</li>
+                </ul>
+                <div class="topics"><span class="topic">nodejs</span><span class="topic">express</span><span class="topic">mongodb</span><span class="topic">nextjs</span><span class="topic">tailwindcss</span></div>
+              </div>
+              <a class="shot" href="https://www.ikounselor.com/" target="_blank" rel="noopener" aria-label="Open ikounselor.com"><img src="assets/work/ikounselor.jpg" alt="iKounselor website" loading="lazy" width="1440" height="900" /></a>
+            </div>
+            <div class="repo-foot"><a href="https://www.ikounselor.com/" target="_blank" rel="noopener">↗ ikounselor.com</a><span>backend: Express · MongoDB</span></div>
+          </article>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="doc" id="experience">
+          <div class="path">portfolio/experience.log</div>
+          <h2 class="h2"><a class="anchor" href="#experience">#</a>Experience</h2>
+          <p class="lead"><code>git log --oneline --graph career</code></p>
+
+          <div class="gitlog">
+            <article class="commit head">
+              <div class="graph"></div>
+              <div>
+                <div class="commit-line"><span class="hash">a3f9c21</span><span class="ref head">HEAD → emstell</span><span class="when">Dec 2024 — present</span></div>
+                <h3>Node.js Developer · <a href="https://emstell.com/" target="_blank" rel="noopener">Emstell Technology Consulting</a></h3>
+                <div class="where">Kuwait · remote</div>
+                <ul>
+                  <li>Build RESTful backend services in Node.js, Adonis.js and TypeScript for enterprise applications.</li>
+                  <li>Designed and tuned MySQL schemas and queries — <em>+30%</em> data retrieval speed.</li>
+                  <li>Built React interfaces that cut page load times by <em>25%</em>.</li>
+                  <li>Streamlined the full-stack CI/CD pipeline — deploys <em>20%</em> faster.</li>
+                  <li>Work with product and frontend teams to ship production features.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="commit">
+              <div class="graph"></div>
+              <div>
+                <div class="commit-line"><span class="hash">7b2e0d4</span><span class="ref">urbanhub</span><span class="when">Mar 2023 — Nov 2024</span></div>
+                <h3>Backend Developer · <a href="https://www.urbanhubinnovations.com/" target="_blank" rel="noopener">Urbanhub Innovations</a></h3>
+                <div class="where">Kannur, Kerala</div>
+                <ul>
+                  <li>Reduced API response times by <em>40%</em> with backend optimization, TypeScript refactoring and query tuning.</li>
+                  <li>Unified Next.js, Node.js, Express and MongoDB into one stack — <em>30%</em> faster feature development.</li>
+                  <li>Built server-side applications with Nuxt 3 and MongoDB.</li>
+                  <li>Wrote and documented REST API contracts with frontend developers to speed up integration.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="commit">
+              <div class="graph"></div>
+              <div>
+                <div class="commit-line"><span class="hash">4d81b6e</span><span class="ref">training</span><span class="when">Jul 2022 — Feb 2023</span></div>
+                <h3>Full Stack Web Development · Luminar Technolab</h3>
+                <div class="where">Certification program</div>
+              </div>
+            </article>
+
+            <article class="commit">
+              <div class="graph"></div>
+              <div>
+                <div class="commit-line"><span class="hash">1c04f9a</span><span class="ref">tag: first-commit</span><span class="when">Nov 2021 — May 2022</span></div>
+                <h3>Live Project Assistant (Intern) · <a href="https://www.linkedin.com/company/intplus-technosolution/" target="_blank" rel="noopener">Intplus LLP</a></h3>
+                <div class="where">Kannur, Kerala</div>
+                <ul>
+                  <li>Worked on a full-stack MERN application in my final year: React, Node.js, Express and MongoDB in production.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section class="doc" id="architecture">
+          <div class="path">portfolio/ARCHITECTURE.md</div>
+          <h2 class="h2"><a class="anchor" href="#architecture">#</a>How I build</h2>
+          <p class="lead">The shape most of my projects take: a typed API in front of a database, with payments, notifications and file storage behind it.</p>
+
+          <div class="code">
+            <div class="code-head"><span>architecture.txt</span><span>typical layout</span></div>
+<pre class="ascii" aria-label="Architecture diagram: a React or Next.js client talks to a Node.js and TypeScript API, which uses MongoDB and MySQL, and connects to payments, notifications and storage."><i>  client                   api                         data</i>
+┌──────────────┐  HTTPS  ┌──────────────────────┐     ┌────────────┐
+│ <b>React</b>        │ ──────> │ <b>Node.js · TypeScript</b> │ ──> │ <b>MongoDB</b>    │
+│ <b>Next.js</b>      │ <────── │ <b>Express · Adonis.js</b>  │ ──> │ <b>MySQL</b>      │
+└──────────────┘  JSON   └──────────┬───────────┘     └────────────┘
+                                    │ <i>events</i>
+              ┌─────────────────────┼─────────────────────┐
+              v                     v                     v
+        ┌───────────┐         ┌───────────┐         ┌───────────┐
+        │ <b>payments</b>  │         │ <b>notify</b>    │         │ <b>storage</b>   │
+        │ Stripe    │         │ Brevo     │         │ Amazon S3 │
+        │ Razorpay  │         │ OneSignal │         │           │
+        │ MyFatoorah│         │ Firebase  │         │           │
+        └───────────┘         └───────────┘         └───────────┘</pre>
+          </div>
+
+          <ol class="principles">
+            <li><div><b>Contracts first.</b><span>I agree on and document the REST contract with the frontend team before writing handlers. It means fewer surprises at integration time.</span></div></li>
+            <li><div><b>Measure, then tune.</b><span>I look at query plans, indexes and slow endpoints before refactoring anything. That's how the 40% API speed-up happened.</span></div></li>
+            <li><div><b>Boring deploys.</b><span>Typed code, a clean pipeline and small releases. Deploying shouldn't be an event.</span></div></li>
+          </ol>
+        </section>
+
+        <!-- API -->
+        <section class="doc" id="api">
+          <div class="path">portfolio/api.http</div>
+          <h2 class="h2"><a class="anchor" href="#api">#</a>API reference</h2>
+          <p class="lead">My profile as a small JSON API. Pick an endpoint and press <b>Send</b>. The responses come from this page, not a server.</p>
+
+          <div class="api">
+            <div class="api-tabs" role="tablist" aria-label="Endpoints">
+              <button class="api-tab active" data-ep="me" role="tab">/me</button>
+              <button class="api-tab" data-ep="projects" role="tab">/projects</button>
+              <button class="api-tab" data-ep="experience" role="tab">/experience</button>
+              <button class="api-tab" data-ep="availability" role="tab">/availability</button>
+            </div>
+            <div class="endpoint">
+              <span class="verb">GET</span>
+              <span class="url" id="ep-url">/v1/me</span>
+              <button class="run" id="ep-run">Send ▸</button>
+              <span class="desc" id="ep-desc">Basic profile.</span>
+            </div>
+            <div class="req">
+              <div class="api-label"><span>request</span><span>curl</span></div>
+              <pre id="ep-req"></pre>
+            </div>
+            <div class="res">
+              <div class="api-label"><span>response</span><span id="ep-status">—</span></div>
+              <pre id="ep-res" tabindex="0"><span class="tk-c">// press Send</span></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- STACK -->
+        <section class="doc" id="stack">
+          <div class="path">portfolio/stack.yml</div>
+          <h2 class="h2"><a class="anchor" href="#stack">#</a>Stack</h2>
+          <p class="lead">Tools I've used in production. Backend and databases are the core.</p>
+          <div class="code">
+            <div class="code-head"><span>stack.yml</span><button class="copy" data-copy-target="stack-yml">copy</button></div>
+<pre id="stack-yml"><span class="tk-c"># core</span>
+<span class="tk-k">languages</span><span class="tk-p">:</span>    <span class="tk-p">[</span><span class="tk-s">javascript</span><span class="tk-p">,</span> <span class="tk-s">typescript</span><span class="tk-p">,</span> <span class="tk-s">sql</span><span class="tk-p">]</span>
+<span class="tk-k">backend</span><span class="tk-p">:</span>      <span class="tk-p">[</span><span class="tk-s">node.js</span><span class="tk-p">,</span> <span class="tk-s">express</span><span class="tk-p">,</span> <span class="tk-s">adonis.js</span><span class="tk-p">,</span> <span class="tk-s">rest</span><span class="tk-p">]</span>
+<span class="tk-k">databases</span><span class="tk-p">:</span>    <span class="tk-p">[</span><span class="tk-s">mongodb</span><span class="tk-p">,</span> <span class="tk-s">mongoose</span><span class="tk-p">,</span> <span class="tk-s">mysql</span><span class="tk-p">]</span>
+
+<span class="tk-c"># also</span>
+<span class="tk-k">frontend</span><span class="tk-p">:</span>     <span class="tk-p">[</span><span class="tk-s">react</span><span class="tk-p">,</span> <span class="tk-s">next.js</span><span class="tk-p">,</span> <span class="tk-s">nuxt 3</span><span class="tk-p">,</span> <span class="tk-s">tailwind css</span><span class="tk-p">,</span> <span class="tk-s">bootstrap</span><span class="tk-p">]</span>
+<span class="tk-k">cloud</span><span class="tk-p">:</span>        <span class="tk-p">[</span><span class="tk-s">aws s3</span><span class="tk-p">,</span> <span class="tk-s">vercel</span><span class="tk-p">,</span> <span class="tk-s">netlify</span><span class="tk-p">,</span> <span class="tk-s">coolify</span><span class="tk-p">,</span> <span class="tk-s">dreamhost</span><span class="tk-p">]</span>
+<span class="tk-k">integrations</span><span class="tk-p">:</span>
+  <span class="tk-k">payments</span><span class="tk-p">:</span>   <span class="tk-p">[</span><span class="tk-s">stripe</span><span class="tk-p">,</span> <span class="tk-s">razorpay</span><span class="tk-p">,</span> <span class="tk-s">myfatoorah</span><span class="tk-p">]</span>
+  <span class="tk-k">messaging</span><span class="tk-p">:</span>  <span class="tk-p">[</span><span class="tk-s">brevo</span><span class="tk-p">,</span> <span class="tk-s">onesignal</span><span class="tk-p">,</span> <span class="tk-s">firebase</span><span class="tk-p">]</span>
+<span class="tk-k">tooling</span><span class="tk-p">:</span>      <span class="tk-p">[</span><span class="tk-s">git</span><span class="tk-p">,</span> <span class="tk-s">github</span><span class="tk-p">,</span> <span class="tk-s">postman</span><span class="tk-p">,</span> <span class="tk-s">hoppscotch</span><span class="tk-p">]</span></pre>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="doc" id="education">
+          <div class="path">portfolio/education.md</div>
+          <h2 class="h2"><a class="anchor" href="#education">#</a>Education &amp; certifications</h2>
+          <table class="cred">
+            <tr><td><b>Master of Computer Applications</b><span>Manipal University (Online) · CGPA 8.12</span></td><td>2024 — 2026</td></tr>
+            <tr><td><b>Bachelor of Computer Applications</b><span>Kannur University · CGPA 6.9</span></td><td>2019 — 2022</td></tr>
+          </table>
+          <h3 class="h3">Certifications</h3>
+          <table class="cred">
+            <tr><td><b>Full Stack Web Development</b><span>Luminar Technolab</span></td><td>2022 — 2023</td></tr>
+            <tr><td><b>Microsoft Azure Machine Learning for Data Scientists</b><span>Microsoft · Coursera</span></td><td><a href="https://www.coursera.org/account/accomplishments/verify/J9HKV3SA9QVT" target="_blank" rel="noopener">verify ↗</a></td></tr>
+            <tr><td><b>Responsible AI for Developers: Fairness &amp; Bias</b><span>Microsoft · Coursera</span></td><td><a href="https://www.coursera.org/account/accomplishments/verify/NQML4CXC3GZS" target="_blank" rel="noopener">verify ↗</a></td></tr>
+            <tr><td><b>Project Management Support</b><span>Intplus LLP</span></td><td>—</td></tr>
+          </table>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="doc" id="contact">
+          <div class="path">portfolio/CONTACT.md</div>
+          <h2 class="h2"><a class="anchor" href="#contact">#</a>Contact</h2>
+          <p class="lead">Hiring for a backend or full-stack role? Email is the best way to reach me.</p>
+          <div class="contact-list">
+            <a href="mailto:muhammadfajarudeen66@gmail.com"><span class="k">email</span><span class="v">muhammadfajarudeen66@gmail.com</span><span class="go">mailto ↗</span></a>
+            <a href="https://linkedin.com/in/muhammad-fajarudeen-kp" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">in/muhammad-fajarudeen-kp</span><span class="go">↗</span></a>
+            <a href="https://github.com/Fajarudeen" target="_blank" rel="noopener"><span class="k">github</span><span class="v">@Fajarudeen</span><span class="go">↗</span></a>
+            <a href="tel:+918714359066"><span class="k">phone</span><span class="v">+91 87143 59066</span><span class="go">call ↗</span></a>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© <span id="year">2026</span> Muhammad Fajarudeen · updated <span id="updated">—</span></span>
+          <span class="perf" id="perf">HTML, CSS &amp; vanilla JS · no framework</span>
+          <a href="https://github.com/Fajarudeen/fajarudeen.github.io" target="_blank" rel="noopener">view source ↗</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Jump to">
+    <div class="palette-box">
+      <input id="palette-input" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" />
+      <div class="palette-list" id="palette-list"></div>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span><kbd>t</kbd> theme</span></div>
     </div>
   </div>
 
-  <main id="top">
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+  <div class="toast" id="toast" role="status"></div>
 
-      <div class="container" style="position:relative;z-index:1">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-top hero-fade">
-              <span class="pill"><span class="pulse"></span>Available for remote &amp; hybrid roles</span>
-              <span class="pill mono" id="local-time">Kannur, IN · --:-- IST</span>
-            </div>
-
-            <h1 class="hero-title">
-              <span class="line-mask"><span>I engineer the</span></span>
-              <span class="line-mask"><span><span class="serif">backends</span> behind</span></span>
-              <span class="line-mask"><span>fast products.</span></span>
-            </h1>
-
-            <p class="hero-sub hero-fade d2">
-              I'm <strong>Muhammad Fajarudeen</strong> — a Node.js &amp; MERN stack developer with
-              <strong>3+ years</strong> shipping production APIs, admin dashboards and payment flows
-              for teams in <strong>Kuwait</strong> and <strong>India</strong>.
-            </p>
-
-            <div class="hero-cta hero-fade d3">
-              <a href="#work" class="btn btn-primary magnetic">See selected work <span class="arrow down">↓</span></a>
-              <button class="btn btn-ghost magnetic" data-copy-email>
-                <span data-copy-label>Copy email</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="portrait-wrap hero-fade d2">
-            <div class="portrait" id="portrait">
-              <img src="assets/img/portrait.jpg" alt="Portrait of Muhammad Fajarudeen" width="782" height="1044" fetchpriority="high" />
-              <div class="portrait-tag">
-                <div>
-                  <b>Muhammad Fajarudeen</b>
-                  <span>Node.js Developer @ Emstell</span>
-                </div>
-                <span class="portrait-badge"><span class="pulse" style="width:6px;height:6px"></span>online</span>
-              </div>
-            </div>
-            <div class="float-chip chip-a"><span class="num">−40%</span><span class="lbl">API response time</span></div>
-            <div class="float-chip chip-b"><span class="num">3</span><span class="lbl">products in production</span></div>
-          </div>
-        </div>
-
-        <div class="hero-bottom hero-fade d3">
-          <dl class="hero-meta">
-            <div><dt>Currently</dt><dd>Emstell · Kuwait (Remote)</dd></div>
-            <div><dt>Focus</dt><dd>APIs, data &amp; performance</dd></div>
-            <div><dt>Core stack</dt><dd>Node · TS · Adonis · Mongo</dd></div>
-            <div><dt>Based in</dt><dd>Kannur, Kerala, India</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="marquee" aria-label="Technologies">
-        <div class="marquee-track" id="marquee"></div>
-      </div>
-    </section>
-
-    <!-- ================= IMPACT ================= -->
-    <section class="section" style="padding-bottom:0">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <div class="eyebrow"><b>00</b> Impact</div>
-            <h2 class="h2">Numbers that <span class="serif accent">moved.</span></h2>
-          </div>
-          <p class="section-note" data-reveal>Measured outcomes from production work — not side projects. Each one traces back to a real system I owned.</p>
-        </div>
-
-        <div class="impact-grid" data-reveal>
-          <div class="impact-card">
-            <div class="impact-num"><span class="minus">−</span><span data-count="40">0</span><small>%</small></div>
-            <div><div class="impact-label">API response time</div><div class="impact-src">Backend tuning · Urbanhub</div></div>
-          </div>
-          <div class="impact-card">
-            <div class="impact-num"><span class="minus">−</span><span data-count="30">0</span><small>%</small></div>
-            <div><div class="impact-label">Feature development time</div><div class="impact-src">Unified Next/Node/Mongo stack · Urbanhub</div></div>
-          </div>
-          <div class="impact-card">
-            <div class="impact-num"><span class="minus">+</span><span data-count="30">0</span><small>%</small></div>
-            <div><div class="impact-label">Data retrieval speed</div><div class="impact-src">MySQL schema &amp; query work · Emstell</div></div>
-          </div>
-          <div class="impact-card">
-            <div class="impact-num"><span class="minus">−</span><span data-count="25">0</span><small>%</small></div>
-            <div><div class="impact-label">Page load time</div><div class="impact-src">React interfaces · Emstell</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= WORK ================= -->
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <div class="eyebrow"><b>01</b> Selected work</div>
-            <h2 class="h2">Live in production,<br /><span class="serif">used by real people.</span></h2>
-          </div>
-          <p class="section-note" data-reveal>Three platforms across marketplaces, academia and education — each one live, each one with a backend I built.</p>
-        </div>
-
-        <div class="work-list">
-          <!-- Approach -->
-          <article class="project">
-            <a class="project-media" href="https://tryapproach.net/" target="_blank" rel="noopener" data-reveal style="--glow: rgba(220,60,60,0.25)">
-              <div class="browser">
-                <div class="browser-bar">
-                  <div class="browser-dots"><i></i><i></i><i></i></div>
-                  <div class="browser-url">https://<b>tryapproach.net</b></div>
-                </div>
-                <div class="browser-shot"><img src="assets/work/approach.jpg" alt="Approach marketplace home screen" loading="lazy" width="1440" height="900" /></div>
-              </div>
-              <span class="visit-badge">Visit<br />live ↗</span>
-            </a>
-            <div data-reveal>
-              <div class="project-index"><b>01</b><i></i>Marketplace · Web + Mobile</div>
-              <h3>Approach</h3>
-              <p class="project-kind">A booking marketplace for creators &amp; media.</p>
-              <p class="project-desc">Connects users with voice artists and news agencies for service bookings, appointments and promotions — run from a real-time admin dashboard.</p>
-              <ul class="project-points">
-                <li>Typed REST API in Adonis.js + TypeScript over a relational MySQL model</li>
-                <li>Booking, appointment and promotion flows end-to-end</li>
-                <li>Admin dashboard tracking user requests and service coordination in real time</li>
-              </ul>
-              <div class="tags"><span class="tag">React</span><span class="tag">Adonis.js</span><span class="tag">TypeScript</span><span class="tag">MySQL</span><span class="tag">REST</span></div>
-              <div class="project-links"><a class="btn btn-ghost btn-sm magnetic" href="https://tryapproach.net/" target="_blank" rel="noopener">tryapproach.net <span class="arrow">↗</span></a></div>
-            </div>
-          </article>
-
-          <!-- EMC -->
-          <article class="project">
-            <a class="project-media" href="https://www.emergingmarketsconference.org/" target="_blank" rel="noopener" data-reveal style="--glow: rgba(40,140,220,0.25)">
-              <div class="browser">
-                <div class="browser-bar">
-                  <div class="browser-dots"><i></i><i></i><i></i></div>
-                  <div class="browser-url">https://<b>emergingmarketsconference.org</b></div>
-                </div>
-                <div class="browser-shot"><img src="assets/work/emc.jpg" alt="Emerging Markets Conference website" loading="lazy" width="1440" height="900" /></div>
-              </div>
-              <span class="visit-badge">Visit<br />live ↗</span>
-            </a>
-            <div data-reveal>
-              <div class="project-index"><b>02</b><i></i>Platform · Global conference</div>
-              <h3>Emerging Markets Conference</h3>
-              <p class="project-kind">Where academics meet policymakers.</p>
-              <p class="project-desc">The platform behind a global academic conference — paper submissions, panel discussions and networking for professionals and policymakers.</p>
-              <ul class="project-points">
-                <li>Paper submission and conference workflows on Node.js + Express</li>
-                <li>Inventory analysis and sales forecasting for vendors</li>
-                <li>Real-time stock notifications backed by MongoDB</li>
-              </ul>
-              <div class="tags"><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
-              <div class="project-links"><a class="btn btn-ghost btn-sm magnetic" href="https://www.emergingmarketsconference.org/" target="_blank" rel="noopener">emergingmarketsconference.org <span class="arrow">↗</span></a></div>
-            </div>
-          </article>
-
-          <!-- iKounselor -->
-          <article class="project">
-            <a class="project-media" href="https://www.ikounselor.com/" target="_blank" rel="noopener" data-reveal style="--glow: rgba(190,90,255,0.25)">
-              <div class="browser">
-                <div class="browser-bar">
-                  <div class="browser-dots"><i></i><i></i><i></i></div>
-                  <div class="browser-url">https://<b>ikounselor.com</b></div>
-                </div>
-                <div class="browser-shot"><img src="assets/work/ikounselor.jpg" alt="iKounselor study abroad platform" loading="lazy" width="1440" height="900" /></div>
-              </div>
-              <span class="visit-badge">Visit<br />live ↗</span>
-            </a>
-            <div data-reveal>
-              <div class="project-index"><b>03</b><i></i>EdTech · Study abroad</div>
-              <h3>iKounselor</h3>
-              <p class="project-kind">The data engine of a study-abroad consultancy.</p>
-              <p class="project-desc">A scalable backend for an overseas education consultancy, managing universities, courses, fees and scholarships across countries.</p>
-              <ul class="project-points">
-                <li>Data model for universities, courses, fees and scholarships</li>
-                <li>Next.js admin dashboard with real-time content management</li>
-                <li>Secure RESTful APIs keeping the public site in sync</li>
-              </ul>
-              <div class="tags"><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
-              <div class="project-links"><a class="btn btn-ghost btn-sm magnetic" href="https://www.ikounselor.com/" target="_blank" rel="noopener">ikounselor.com <span class="arrow">↗</span></a></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SYSTEM ================= -->
-    <section class="section system" id="system">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <div class="eyebrow"><b>02</b> How I build</div>
-            <h2 class="h2">Systems you can<br /><span class="serif accent">watch breathe.</span></h2>
-          </div>
-          <p class="section-note" data-reveal>A live sketch of the kind of stack I design and run — client to API to data, with payments, notifications and storage wired in.</p>
-        </div>
-
-        <div class="system-wrap" data-reveal>
-          <div class="panel">
-            <div class="panel-head">
-              <span>architecture.svg</span>
-              <span class="live"><span class="pulse"></span>simulated traffic</span>
-            </div>
-            <div class="diagram" data-lenis-prevent-touch>
-              <svg id="diagram" viewBox="0 0 760 400" role="img" aria-label="Architecture diagram: client to API to services to MongoDB and MySQL, with payments, notifications, storage and CI/CD">
-                <rect class="d-group" x="420" y="10" width="330" height="80" rx="14" />
-                <text class="d-glabel" x="432" y="104">INTEGRATIONS</text>
-                <rect class="d-group" x="610" y="110" width="140" height="180" rx="14" />
-                <text class="d-glabel" x="622" y="304">DATA</text>
-
-                <path class="d-edge" id="e-client-api" d="M150,200 L210,200" />
-                <path class="d-edge" id="e-api-svc" d="M370,200 L430,200" />
-                <path class="d-edge" id="e-svc-mongo" d="M570,188 C596,188 596,150 620,150" />
-                <path class="d-edge" id="e-svc-mysql" d="M570,212 C596,212 596,250 620,250" />
-                <path class="d-edge" id="e-svc-pay" d="M480,174 L480,80" />
-                <path class="d-edge" id="e-svc-notify" d="M540,174 C540,130 680,120 680,80" />
-                <path class="d-edge" id="e-svc-s3" d="M500,226 L500,320" />
-                <path class="d-edge" id="e-ci-api" d="M290,320 L290,226" />
-
-                <g class="d-node" data-node="client"><rect x="20" y="172" width="130" height="56" rx="12"/><text x="36" y="196">client</text><text class="sub" x="36" y="214">React · Next.js</text></g>
-                <g class="d-node" data-node="api"><rect x="210" y="172" width="160" height="56" rx="12"/><text x="226" y="196">api</text><text class="sub" x="226" y="214">Node.js · Adonis.js</text></g>
-                <g class="d-node" data-node="svc"><rect x="430" y="172" width="140" height="56" rx="12"/><text x="446" y="196">services</text><text class="sub" x="446" y="214">TypeScript · auth</text></g>
-                <g class="d-node" data-node="mongo"><rect x="620" y="124" width="120" height="52" rx="12"/><text x="634" y="146">mongodb</text><text class="sub" x="634" y="163">Atlas · Mongoose</text></g>
-                <g class="d-node" data-node="mysql"><rect x="620" y="224" width="120" height="52" rx="12"/><text x="634" y="246">mysql</text><text class="sub" x="634" y="263">schemas · indexes</text></g>
-                <g class="d-node" data-node="pay"><rect x="430" y="24" width="150" height="52" rx="12"/><text x="444" y="46">payments</text><text class="sub" x="444" y="63">Stripe · Razorpay</text></g>
-                <g class="d-node" data-node="notify"><rect x="600" y="24" width="140" height="52" rx="12"/><text x="614" y="46">notify</text><text class="sub" x="614" y="63">Brevo · OneSignal</text></g>
-                <g class="d-node" data-node="s3"><rect x="430" y="320" width="140" height="52" rx="12"/><text x="444" y="342">storage</text><text class="sub" x="444" y="359">Amazon S3</text></g>
-                <g class="d-node" data-node="ci"><rect x="210" y="320" width="160" height="52" rx="12"/><text x="226" y="342">ci/cd</text><text class="sub" x="226" y="359">Git · Vercel · Coolify</text></g>
-                <g id="packets"></g>
-              </svg>
-            </div>
-            <dl class="metrics">
-              <div class="metric"><dt>requests</dt><dd><span id="m-req">0</span><small>/min</small></dd><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline id="spark-req" points="" /></svg></div>
-              <div class="metric"><dt>p95 latency</dt><dd><span id="m-p95">0</span><small>ms</small></dd><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline id="spark-p95" points="" /></svg></div>
-              <div class="metric"><dt>error rate</dt><dd><span id="m-err">0.00</span><small>%</small></dd><svg class="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline id="spark-err" points="" /></svg></div>
-            </dl>
-          </div>
-
-          <div class="panel log">
-            <div class="panel-head"><span>tail -f api.log</span><span class="live"><span class="pulse"></span>streaming</span></div>
-            <div class="log-body" id="log" aria-live="off"></div>
-          </div>
-        </div>
-
-        <div class="principles">
-          <div class="principle" data-reveal>
-            <span class="n">/01</span>
-            <h4>Contracts first.</h4>
-            <p>I design and document REST contracts with frontend teams before writing handlers — fewer surprises, faster integration.</p>
-          </div>
-          <div class="principle" data-reveal>
-            <span class="n">/02</span>
-            <h4>Measure, then tune.</h4>
-            <p>Query plans, schemas and refactors driven by numbers. That's how API response times dropped 40%.</p>
-          </div>
-          <div class="principle" data-reveal>
-            <span class="n">/03</span>
-            <h4>Ship it safely.</h4>
-            <p>Typed code, clean pipelines, boring deploys. Streamlined CI/CD cut deployment time by 20%.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div>
-            <div data-reveal>
-              <div class="eyebrow"><b>03</b> About</div>
-              <p class="about-lead">
-                Backend-first, full-stack when it counts. <span class="dim">I care about the parts users never see —</span>
-                <span class="serif">and the speed they always feel.</span>
-              </p>
-            </div>
-            <div class="about-body" data-reveal>
-              <p>I started with a MERN internship in my final year of college and have spent the last three years building systems that real businesses run on — from a creator marketplace in Kuwait to a global academic conference.</p>
-              <p>Today I'm a <strong>Node.js Developer at Emstell Technology Consulting</strong>, architecting enterprise backends with <strong>Node.js, Adonis.js and TypeScript</strong>, designing MySQL schemas and keeping CI/CD pipelines fast.</p>
-              <p>I like owning a feature end to end: data model, API, admin tooling, payments, notifications and the deploy.</p>
-            </div>
-            <dl class="about-facts" data-reveal>
-              <div><dt>Experience</dt><dd>3+ years, production</dd></div>
-              <div><dt>Education</dt><dd>MCA · Manipal University</dd></div>
-              <div><dt>Work style</dt><dd>Remote-native, async-friendly</dd></div>
-              <div><dt>Languages</dt><dd>JavaScript · TypeScript · SQL</dd></div>
-            </dl>
-          </div>
-
-          <div class="panel console" data-reveal>
-            <div class="console-req">
-              <span class="method">GET</span>
-              <div class="console-url">api.fajarudeen.dev<b id="console-path">/v1/me</b></div>
-              <button class="send-btn" id="send-btn">Send ↵</button>
-            </div>
-            <div class="endpoints" role="tablist" aria-label="Endpoints">
-              <button class="endpoint is-active" data-ep="me" role="tab">/me</button>
-              <button class="endpoint" data-ep="stack" role="tab">/stack</button>
-              <button class="endpoint" data-ep="projects" role="tab">/projects</button>
-              <button class="endpoint" data-ep="experience" role="tab">/experience</button>
-              <button class="endpoint" data-ep="education" role="tab">/education</button>
-              <button class="endpoint" data-ep="hire" role="tab">/hire</button>
-            </div>
-            <div class="console-status"><span class="ok" id="c-status">200 OK</span><span id="c-time">— ms</span><span id="c-size">— B</span><span>application/json</span></div>
-            <pre class="console-body" id="console-body" data-lenis-prevent tabindex="0" aria-live="polite"></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= EXPERIENCE ================= -->
-    <section class="section" id="experience" style="padding-top:0">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <div class="eyebrow"><b>04</b> Experience</div>
-            <h2 class="h2">Where I've <span class="serif accent">shipped.</span></h2>
-          </div>
-          <p class="section-note" data-reveal>From intern to owning backend systems for clients across the Gulf and India.</p>
-        </div>
-
-        <div class="xp-list">
-          <article class="xp" data-reveal>
-            <div class="xp-when">Dec 2024 — Present<div class="now"><span class="pulse"></span>current</div></div>
-            <div>
-              <h3 class="xp-role">Node.js Developer</h3>
-              <p class="xp-co"><a href="https://emstell.com/" target="_blank" rel="noopener">Emstell Technology Consulting</a></p>
-              <p class="xp-loc">Kuwait · Remote</p>
-            </div>
-            <ul class="xp-points">
-              <li>Architected RESTful backend services in Node.js, Adonis.js and TypeScript for enterprise applications, improving scalability and reliability.</li>
-              <li>Designed and optimized MySQL schemas and queries — <mark>30% faster data retrieval</mark>.</li>
-              <li>Built responsive React interfaces that <mark>cut page load times by 25%</mark>.</li>
-              <li>Streamlined the full-stack CI/CD pipeline — <mark>20% faster deployments</mark>.</li>
-              <li>Worked cross-functionally with product and frontend teams to ship production-ready features.</li>
-            </ul>
-          </article>
-
-          <article class="xp" data-reveal>
-            <div class="xp-when">Mar 2023 — Nov 2024</div>
-            <div>
-              <h3 class="xp-role">Backend Developer</h3>
-              <p class="xp-co"><a href="https://www.urbanhubinnovations.com/" target="_blank" rel="noopener">Urbanhub Innovations</a></p>
-              <p class="xp-loc">Kannur, Kerala</p>
-            </div>
-            <ul class="xp-points">
-              <li><mark>Reduced API response times by 40%</mark> through backend optimization, TypeScript refactoring and query tuning.</li>
-              <li>Unified Next.js, Node.js, Express and MongoDB into one stack — <mark>30% faster feature development</mark>.</li>
-              <li>Built scalable server-side applications with Nuxt 3 and MongoDB.</li>
-              <li>Standardized and documented REST API contracts with frontend developers, speeding up integration.</li>
-            </ul>
-          </article>
-
-          <article class="xp" data-reveal>
-            <div class="xp-when">Nov 2021 — May 2022</div>
-            <div>
-              <h3 class="xp-role">Live Project Assistant</h3>
-              <p class="xp-co"><a href="https://www.linkedin.com/company/intplus-technosolution/" target="_blank" rel="noopener">Intplus LLP</a></p>
-              <p class="xp-loc">Kannur, Kerala · Internship</p>
-            </div>
-            <ul class="xp-points">
-              <li>Contributed to a full-stack MERN application as a final-year intern — hands-on production development with React, Node.js, Express and MongoDB.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= STACK ================= -->
-    <section class="section" id="stack" style="padding-top:0">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <div class="eyebrow"><b>05</b> Stack</div>
-            <h2 class="h2">Tools I reach for <span class="serif accent">daily.</span></h2>
-          </div>
-          <p class="section-note" data-reveal>No vanity percentages — just what I've shipped to production with. Highlighted items are my core.</p>
-        </div>
-
-        <div class="stack-grid" id="stack-grid"></div>
-        <div class="stack-legend" data-reveal><i></i> core — used in production every week</div>
-      </div>
-    </section>
-
-    <!-- ================= CREDENTIALS ================= -->
-    <section class="section" id="credentials" style="padding-top:0">
-      <div class="container">
-        <div class="section-head">
-          <div data-reveal>
-            <div class="eyebrow"><b>06</b> Credentials</div>
-            <h2 class="h2">Education &amp; <span class="serif accent">certifications.</span></h2>
-          </div>
-        </div>
-
-        <div class="cred-grid">
-          <div class="cred-col" data-reveal>
-            <h4>Education</h4>
-            <div class="cred">
-              <div><b>Master of Computer Applications</b><span>Manipal University (Online)</span><em>2024 — 2026</em></div>
-              <div class="grade">CGPA 8.12</div>
-            </div>
-            <div class="cred">
-              <div><b>Bachelor of Computer Applications</b><span>Kannur University</span><em>2019 — 2022</em></div>
-              <div class="grade">CGPA 6.9</div>
-            </div>
-          </div>
-          <div class="cred-col" data-reveal>
-            <h4>Certifications</h4>
-            <div class="cred">
-              <div><b>Full Stack Web Development</b><span>Luminar Technolab</span><em>Jul 2022 — Feb 2023</em></div>
-            </div>
-            <div class="cred">
-              <div><b>Azure Machine Learning for Data Scientists</b><span>Microsoft · Coursera</span></div>
-              <a class="verify" href="https://www.coursera.org/account/accomplishments/verify/J9HKV3SA9QVT" target="_blank" rel="noopener">Verify ↗</a>
-            </div>
-            <div class="cred">
-              <div><b>Responsible AI: Fairness &amp; Bias</b><span>Microsoft · Coursera</span></div>
-              <a class="verify" href="https://www.coursera.org/account/accomplishments/verify/NQML4CXC3GZS" target="_blank" rel="noopener">Verify ↗</a>
-            </div>
-            <div class="cred">
-              <div><b>Project Management Support</b><span>Intplus LLP</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact">
-      <div class="aurora" aria-hidden="true"><span></span><span></span></div>
-      <div class="container" style="position:relative">
-        <div class="eyebrow" data-reveal><b>07</b> Contact</div>
-        <h2 class="contact-title" data-reveal>Let's build<br />something that <span class="serif">scales.</span></h2>
-
-        <div class="contact-row">
-          <div data-reveal>
-            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-              <a class="email-big" href="mailto:muhammadfajarudeen66@gmail.com">muhammadfajarudeen66@gmail.com <span class="arrow">↗</span></a>
-              <button class="copy-btn" data-copy-email><span data-copy-label>Copy</span></button>
-            </div>
-            <p class="contact-sub">Hiring for a backend-focused MERN developer, or need someone to own your Node.js infrastructure end to end? I usually reply within a day.</p>
-          </div>
-          <nav class="socials" data-reveal aria-label="Social links">
-            <a class="social" href="https://linkedin.com/in/muhammad-fajarudeen-kp" target="_blank" rel="noopener">LinkedIn <span>muhammad-fajarudeen-kp <span class="arrow">↗</span></span></a>
-            <a class="social" href="https://github.com/Fajarudeen" target="_blank" rel="noopener">GitHub <span>@Fajarudeen <span class="arrow">↗</span></span></a>
-            <a class="social" href="tel:+918714359066">Phone <span>+91 87143 59066 <span class="arrow">↗</span></span></a>
-          </nav>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="year">2026</span> <b>Muhammad Fajarudeen</b> · Designed &amp; built by hand</span>
-      <span>Press <kbd>⌘</kbd> <kbd>K</kbd> to navigate</span>
-      <a href="#top" class="to-top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <!-- command palette -->
-  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu">
-    <div class="cmdk-box">
-      <div class="cmdk-input">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="cmdk-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" />
-        <kbd>esc</kbd>
-      </div>
-      <div class="cmdk-list" id="cmdk-list" data-lenis-prevent></div>
-      <div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status"><i>✓</i><span id="toast-text">Copied</span></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
