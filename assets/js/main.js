@@ -120,7 +120,7 @@
         open_to_work: true,
         roles: ["Backend Developer", "Node.js Developer", "MERN / Full-stack Developer"],
         work_mode: ["remote", "hybrid"],
-        contact: EMAIL,
+        contact: { email: EMAIL, phone_in: "+91 87143 59066", phone_uae: "+971 55 558 6879" },
       },
     },
   };
